@@ -1,0 +1,87 @@
+# ============================================
+# Core Dependencies - Python 3.13 Compatible
+# ============================================
+
+# Core Deep Learning Frameworks
+torch>=2.0.0,<2.6.0
+# Note: TensorFlow may have limited Python 3.13 support - use 3.11/3.12 if needed
+# tensorflow>=2.13.0,<2.18.0  # Uncomment if Python 3.11/3.12
+
+# Reinforcement Learning
+stable-baselines3>=2.0.0,<3.0.0
+gymnasium>=0.29.0,<1.0.0  # Use gymnasium instead of deprecated gym
+
+# Trading Frameworks
+ccxt>=4.0.0,<5.0.0
+
+# Data Processing - Core
+pandas>=2.0.0,<3.0.0
+numpy>=1.24.0,<2.0.0
+scikit-learn>=1.3.0,<2.0.0
+
+# Technical Analysis
+#pandas-ta
+ta>=0.11.0,<1.0.0
+# TA-Lib>=0.4.28  # Requires C compilation - install separately if needed
+
+# Financial Analysis
+empyrical-reloaded>=0.5.7,<1.0.0
+# pyfolio-reloaded>=0.9.5  # May have dependency conflicts
+quantstats>=0.0.62,<1.0.0
+
+# Optimization
+optuna>=3.3.0,<4.0.0
+scipy>=1.11.0,<2.0.0
+
+# Risk Management
+arch>=6.2.0,<7.0.0
+statsmodels>=0.14.0,<1.0.0
+
+# Backtesting
+# vectorbt>=0.26.0  # Complex dependencies - install separately if needed
+backtrader>=1.9.78
+
+# Data Sources
+yfinance>=0.2.28,<1.0.0
+python-binance>=1.0.19,<2.0.0
+# alpaca-trade-api>=3.0.0  # May have compatibility issues
+
+# Sentiment Analysis (Optional - Large downloads)
+# transformers>=4.30.0,<5.0.0
+# tweepy>=4.14.0,<5.0.0
+# praw>=7.7.0,<8.0.0
+
+# Utilities
+pyyaml>=6.0,<7.0.0
+python-dotenv>=1.0.0,<2.0.0
+loguru>=0.7.0,<1.0.0
+tqdm>=4.65.0,<5.0.0
+
+# Visualization
+matplotlib>=3.7.0,<4.0.0
+seaborn>=0.12.0,<1.0.0
+plotly>=5.15.0,<6.0.0
+
+# Testing
+pytest>=7.4.0,<9.0.0
+pytest-cov>=4.1.0,<6.0.0
+
+# Model Interpretability
+# shap>=0.42.0,<1.0.0  # May have compilation issues on some systems
+
+# Parallel Processing
+joblib>=1.3.0,<2.0.0
+
+# ============================================
+# Minimal Install Instructions:
+# ============================================
+# For a minimal working install, try:
+#   uv pip install -r requirements.txt
+#
+# For TA-Lib on Windows:
+#   Download wheel from: https://github.com/cgohlke/talib-build/releases
+#   pip install TA_Lib-0.4.XX-cpXX-cpXX-win_amd64.whl
+#
+# For optional packages (transformers, shap, etc):
+#   Uncomment lines and install separately
+# ============================================

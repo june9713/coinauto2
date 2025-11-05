@@ -1,0 +1,139 @@
+# Trading Strategy Parameters
+# These parameters can be optimized by the Meta Policy
+
+strategies:
+  volume_breakout:
+    enabled: true
+    description: "Volume-based breakout strategy"
+    parameters:
+      volume_window: 55
+      volume_multiplier: 1.4
+      ma_period: 9
+      min_volume: 100000
+
+    optimization:
+      enabled: true
+      ranges:
+        volume_window: [20, 100]
+        volume_multiplier: [1.2, 2.0]
+        ma_period: [5, 50]
+
+  trend_following:
+    enabled: true
+    description: "Multi-timeframe trend following"
+    parameters:
+      fast_ma: 20
+      slow_ma: 50
+      trend_strength_threshold: 0.6
+      adr_multiplier: 2.0
+
+    optimization:
+      enabled: true
+      ranges:
+        fast_ma: [10, 30]
+        slow_ma: [40, 100]
+        trend_strength_threshold: [0.4, 0.8]
+
+  mean_reversion:
+    enabled: true
+    description: "RSI-based mean reversion"
+    parameters:
+      rsi_period: 14
+      oversold_threshold: 30
+      overbought_threshold: 70
+      bb_period: 20
+      bb_std: 2.0
+
+    optimization:
+      enabled: true
+      ranges:
+        rsi_period: [7, 21]
+        oversold_threshold: [20, 35]
+        overbought_threshold: [65, 80]
+
+  momentum:
+    enabled: true
+    description: "Momentum-based strategy"
+    parameters:
+      lookback_period: 20
+      momentum_threshold: 0.02
+      roc_period: 10
+
+    optimization:
+      enabled: true
+      ranges:
+        lookback_period: [10, 40]
+        momentum_threshold: [0.01, 0.05]
+
+# Market Regime Detection
+market_regimes:
+  methods:
+    - "hmm"  # Hidden Markov Model
+    - "volatility_clustering"
+    - "trend_detection"
+
+  regimes:
+    bull_low_vol:
+      description: "Bull market with low volatility"
+      preferred_strategies: ["trend_following", "momentum"]
+      risk_multiplier: 1.2
+
+    bull_high_vol:
+      description: "Bull market with high volatility"
+      preferred_strategies: ["momentum"]
+      risk_multiplier: 0.8
+
+    bear_low_vol:
+      description: "Bear market with low volatility"
+      preferred_strategies: ["mean_reversion"]
+      risk_multiplier: 0.6
+
+    bear_high_vol:
+      description: "Bear market with high volatility"
+      preferred_strategies: []
+      risk_multiplier: 0.3
+
+    sideways:
+      description: "Sideways/range-bound market"
+      preferred_strategies: ["mean_reversion"]
+      risk_multiplier: 0.7
+
+# Signal Combination
+signal_combination:
+  method: "weighted_average"  # weighted_average, voting, threshold
+  weights:
+    volume_breakout: 0.3
+    trend_following: 0.3
+    mean_reversion: 0.2
+    momentum: 0.2
+
+  confidence_threshold: 0.6
+  min_signals: 2
+
+# Entry/Exit Rules
+entry_exit:
+  entry:
+    min_confidence: 0.6
+    check_orderbook_imbalance: true
+    min_imbalance: 0.3
+    check_funding_rate: true
+    max_funding_rate: 0.01
+
+  exit:
+    profit_target_multiplier: 2.0  # Risk:Reward
+    partial_take_profit: true
+    partial_levels:
+      - percentage: 0.5
+        at_risk_reward: 1.5
+      - percentage: 0.3
+        at_risk_reward: 2.5
+    trailing_activation: 1.5  # Start trailing at 1.5R
+
+# Order Execution
+execution:
+  order_type: "limit"  # limit, market
+  limit_order_timeout: 60  # seconds
+  price_improvement: 0.0005  # Try to get 0.05% better price
+  split_orders: true
+  max_order_size_percent: 0.01  # 1% of market volume
+  iceberg_orders: false
